@@ -120,7 +120,7 @@ namespace RateReader
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             var list = new Dictionary<DateOnly, List<(string Name, char Symbol, decimal Value)>>();
             string folderPath = $@"C:\Rates";
-            const string greeting = "Please write which currency would you like to check.All currencies available: USD, EUR, GBP or All"
+            const string greeting = "Please write which currency would you like to check.All currencies available: USD, EUR, GBP or All";
 
             DirectoryInfo directoryInfo = new (folderPath);
 
