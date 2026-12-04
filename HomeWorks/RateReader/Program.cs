@@ -97,7 +97,7 @@ namespace RateReader
                     {
                         Console.WriteLine($"Date: {item.Key}");
                         Console.WriteLine(new string('-', 50));
-                        var currencyResult = item.Value.FirstOrDefault(rate => rate.Name == choose);
+                        var currencyResult = item.Value.SingleOrDefault(rate => rate.Name == choose);
 
                         if (!string.IsNullOrEmpty(currencyResult.Name))
                         {
@@ -107,7 +107,6 @@ namespace RateReader
                         {
                             throw new Exception($"Currency with name \"{choose}\" not found in the rates list.");
                         }
-
                         Console.WriteLine();
                     }
                     break;
@@ -121,10 +120,9 @@ namespace RateReader
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             var list = new Dictionary<DateOnly, List<(string Name, char Symbol, decimal Value)>>();
             string folderPath = $@"C:\Rates";
-            string fileName = $"{DateTime.Now:yyyyMMdd}.xml";
-            string xmlFilePath = Path.Combine(folderPath, fileName);
+            const string greeting = "Please write which currency would you like to check.All currencies available: USD, EUR, GBP or All"
 
-            DirectoryInfo directoryInfo = new(folderPath);
+            DirectoryInfo directoryInfo = new (folderPath);
 
             if (directoryInfo.Exists)
             {
@@ -136,8 +134,7 @@ namespace RateReader
                     {
                         try
                         {
-                            DateOnly currentDate = DateOnly.ParseExact(Path.GetFileNameWithoutExtension(file.Name), "yyyyMMdd");
-
+                            var currentDate = DateOnly.ParseExact(Path.GetFileNameWithoutExtension(file.Name), "yyyyMMdd");
                             var res = GetRatesFromXmlByLinq(file.FullName);
                             list.Add(currentDate, res);
                         }
@@ -149,10 +146,9 @@ namespace RateReader
                 }
             }
 
-            Console.WriteLine("Please write which currency would you like to check.All currencies available: USD, EUR, GBP or All");
-            string choose = Console.ReadLine()!.ToUpper();
+            Console.WriteLine(greeting);
+            string? choose = Console.ReadLine()!.ToUpper();
             Console.WriteLine();
-
             DisplayTable(list, choose);
         }
     }

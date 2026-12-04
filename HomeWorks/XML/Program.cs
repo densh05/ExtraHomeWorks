@@ -25,6 +25,10 @@ namespace XML
 
             string xmlFilePath = Path.Combine(folderPath, fileName);
 
+            const string usdName = "USD";
+            const string eurName = "EUR";
+            const string gbpName = "GBP";
+
             Console.WriteLine("Hi Admin, please enter the current currency values.");
             Console.WriteLine("USD Rate:");
             decimal usdRate = decimal.Parse(Console.ReadLine()!);
@@ -33,9 +37,9 @@ namespace XML
             Console.WriteLine("GBP Rate:");
             decimal gbpRate = decimal.Parse(Console.ReadLine()!);
 
-            CurrencyInfo usdInfo = new("USD", "$", usdRate, DateOnly.FromDateTime(DateTime.Now));
-            CurrencyInfo eurInfo = new("EUR", "€", eurRate, DateOnly.FromDateTime(DateTime.Now));
-            CurrencyInfo gbpInfo = new("GBP", "£", gbpRate, DateOnly.FromDateTime(DateTime.Now));
+            CurrencyInfo usdInfo = new (usdName, "$", usdRate, DateOnly.FromDateTime(DateTime.Now));
+            CurrencyInfo eurInfo = new (eurName, "€", eurRate, DateOnly.FromDateTime(DateTime.Now));
+            CurrencyInfo gbpInfo = new (gbpName, "£", gbpRate, DateOnly.FromDateTime(DateTime.Now));
 
             var stream = new FileStream(xmlFilePath, FileMode.OpenOrCreate);
             var xmlWriter = new XmlTextWriter(stream, System.Text.Encoding.UTF8)
@@ -43,21 +47,18 @@ namespace XML
                 Formatting = Formatting.Indented
             };
 
-            xmlWriter.WriteStartDocument();
-            xmlWriter.WriteStartElement("ListOfCurrenciesRates");
 
             XmlWriteCurrency(xmlWriter, usdInfo);
             XmlWriteCurrency(xmlWriter, eurInfo);
             XmlWriteCurrency(xmlWriter, gbpInfo);
 
-            xmlWriter.WriteEndElement();
-            xmlWriter.WriteEndDocument();
-
-            xmlWriter.Close();
         }
 
         static void XmlWriteCurrency(XmlTextWriter xmlWriter, CurrencyInfo currency)
         {
+
+            xmlWriter.WriteStartDocument();
+            xmlWriter.WriteStartElement("ListOfCurrenciesRates");
             xmlWriter.WriteStartElement("Currency");
             xmlWriter.WriteStartAttribute("Name");
             xmlWriter.WriteValue(currency.Name);
@@ -67,6 +68,9 @@ namespace XML
             xmlWriter.WriteEndAttribute();
             xmlWriter.WriteValue(currency.Rate);
             xmlWriter.WriteEndElement();
+            xmlWriter.WriteEndElement();
+            xmlWriter.WriteEndDocument();
+            xmlWriter.Close();
         }
     }
 }

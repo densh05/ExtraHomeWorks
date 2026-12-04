@@ -5,11 +5,11 @@ using System.Text;
 
 namespace XML
 {
-    struct CurrencyInfo(string name, string symbol, decimal rate, DateOnly date)
+    readonly struct CurrencyInfo(string name, string symbol, decimal rate, DateOnly date)
     {
-        public string Name { get; init; } = name;
-        public string Symbol { get; init; } = symbol;
-        public decimal Rate { get; set; } = rate;
-        public DateOnly Date { get; set; } = date;
+        public string Name { get; } = name;
+        public string Symbol { get;} = symbol;
+        public decimal Rate { get; } = rate;
+        public DateOnly Date { get; } = date;
     }
 }
