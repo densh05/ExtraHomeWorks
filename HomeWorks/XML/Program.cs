@@ -47,16 +47,13 @@ namespace XML
                 Formatting = Formatting.Indented
             };
 
-
             XmlWriteCurrency(xmlWriter, usdInfo);
             XmlWriteCurrency(xmlWriter, eurInfo);
             XmlWriteCurrency(xmlWriter, gbpInfo);
-
         }
 
         static void XmlWriteCurrency(XmlTextWriter xmlWriter, CurrencyInfo currency)
         {
-
             xmlWriter.WriteStartDocument();
             xmlWriter.WriteStartElement("ListOfCurrenciesRates");
             xmlWriter.WriteStartElement("Currency");

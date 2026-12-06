@@ -1,10 +1,15 @@
-﻿using System.Xml;
+﻿using System.Runtime.CompilerServices;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace RateReader
 {
     internal class Program
     {
+        private const string usdName = "USD";
+        private const string eurName = "EUR";
+        private const string gbpName = "GBP";
+
         static decimal ParseStringToDecimal(string? input)
         {
             if (decimal.TryParse(input, out decimal result))
@@ -33,20 +38,20 @@ namespace RateReader
 
                     switch (currencyName)
                     {
-                        case "USD":
+                        case usdName:
                             ratesFromXml.UsdRate = value;
                             ratesFromXml.UsdSymbol = symbol;
-                            ratesFromXml.UsdName = "USD";
+                            ratesFromXml.UsdName = usdName;
                             break;
-                        case "EUR":
+                        case eurName:
                             ratesFromXml.EurRate = value;
                             ratesFromXml.EurSymbol = symbol;
-                            ratesFromXml.EurName = "EUR";
+                            ratesFromXml.EurName = eurName;
                             break;
-                        case "GBP":
+                        case gbpName:
                             ratesFromXml.GbpRate = value;
                             ratesFromXml.GbpSymbol = symbol;
-                            ratesFromXml.GbpName = "GBP";
+                            ratesFromXml.GbpName = gbpName;
                             break;
                     }
                 }
@@ -72,7 +77,7 @@ namespace RateReader
                        .ToList();            
         }
 
-        static void DisplayTable(Dictionary<DateOnly, List<(string Name, char Symbol, decimal Value)>> rates, string choose)
+        static void DisplayTable(Dictionary<DateOnly, List<(string Name, char Symbol, decimal Value)>> rates, string? choose)
         {
             Random rand = new();
             Console.ForegroundColor = (ConsoleColor)rand.Next(1, 16);
@@ -92,7 +97,7 @@ namespace RateReader
                     }
                     break;
 
-                case "USD" or "EUR" or "GBP":
+                case usdName or eurName or gbpName:
                     foreach (var item in rates) 
                     {
                         Console.WriteLine($"Date: {item.Key}");
@@ -147,7 +152,7 @@ namespace RateReader
             }
 
             Console.WriteLine(greeting);
-            string? choose = Console.ReadLine()!.ToUpper();
+            string? choose = Console.ReadLine()?.ToUpper();
             Console.WriteLine();
             DisplayTable(list, choose);
         }

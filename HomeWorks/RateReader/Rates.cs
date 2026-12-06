@@ -4,6 +4,7 @@ using System.Text;
 
 namespace RateReader
 {
+    [Obsolete]
     struct Rates
     {
         public string UsdName { get; set; }
